@@ -1,0 +1,124 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="3.0">
+    <attributes>
+        <attribute name="name" value="Bankomat"/>
+        <attribute name="authors" value=""/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-09 12:53:24 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="PIN_kod_urinishlari" type="Integer" array="False" size=""/>
+            <declare name="PIN_kod" type="String" array="False" size=""/>
+            <output expression="&quot;PIN-kodni kiriting. Pin-kod faqat 4 ta sondan iborat&quot;" newline="True"/>
+            <input variable="PIN_kod"/>
+            <if expression="PIN_kod == &quot;0000&quot;">
+                <then>
+                </then>
+                <else>
+                    <for variable="PIN_kod_urinishlari" start="2" end="1" direction="dec" step="1">
+                        <if expression="PIN_kod == &quot;0000&quot;">
+                            <then>
+                            </then>
+                            <else>
+                                <output expression="&quot;PIN-kod noto'g'ri! Qayta kiritishingiz mumkin. &quot; &amp; PIN_kod_urinishlari &amp; &quot; ta urinish qoldi&quot;" newline="True"/>
+                                <input variable="PIN_kod"/>
+                            </else>
+                        </if>
+                    </for>
+                </else>
+            </if>
+            <if expression="PIN_kod == &quot;0000&quot;">
+                <then>
+                    <declare name="Boshlangich_balans" type="Integer" array="False" size=""/>
+                    <assign variable="Boshlangich_balans" expression="500000"/>
+                    <declare name="Asosiy_menyu" type="Integer" array="False" size=""/>
+                    <output expression="&quot;1. Balansni ko'rish&quot;" newline="True"/>
+                    <output expression="&quot;2. Naqd pul olish&quot;" newline="True"/>
+                    <output expression="&quot;3. Hisobni to'ldirish&quot;" newline="True"/>
+                    <output expression="&quot;0. Chiqish&quot;" newline="True"/>
+                    <input variable="Asosiy_menyu"/>
+                    <while expression="Asosiy_menyu != 0 AND Asosiy_menyu != 1 AND Asosiy_menyu != 2 AND Asosiy_menyu != 3">
+                        <input variable="Asosiy_menyu"/>
+                    </while>
+                    <if expression="Asosiy_menyu == 0">
+                        <then>
+                        </then>
+                        <else>
+                            <if expression="Asosiy_menyu == 1">
+                                <then>
+                                    <output expression="&quot;Balansingiz: &quot; &amp; Boshlangich_balans &amp; &quot; so'm&quot;" newline="True"/>
+                                </then>
+                                <else>
+                                    <if expression="Asosiy_menyu == 2">
+                                        <then>
+                                            <output expression="&quot;Naqd pulning miqdorini kiriting&quot;" newline="True"/>
+                                            <declare name="Miqdor" type="Integer" array="False" size=""/>
+                                            <input variable="Miqdor"/>
+                                            <if expression="Miqdor % 1000 == 0">
+                                                <then>
+                                                    <if expression="Miqdor &lt;= 495000">
+                                                        <then>
+                                                            <if expression="Miqdor &gt; 0">
+                                                                <then>
+                                                                    <assign variable="Miqdor" expression="Miqdor - (Miqdor / 100)"/>
+                                                                    <assign variable="Boshlangich_balans" expression="Boshlangich_balans - Miqdor"/>
+                                                                    <output expression="&quot;Balansingiz: &quot; &amp; Boshlangich_balans &amp; &quot; so'm&quot;" newline="True"/>
+                                                                </then>
+                                                                <else>
+                                                                    <output expression="&quot;Iltimos, musbat miqdorni kiriting&quot;" newline="True"/>
+                                                                </else>
+                                                            </if>
+                                                        </then>
+                                                        <else>
+                                                            <output expression="&quot;Kechirasiz, hisobingizda mablag' yetarli emas&quot;" newline="True"/>
+                                                        </else>
+                                                    </if>
+                                                </then>
+                                                <else>
+                                                    <output expression="&quot;Iltimos, 1000 ga karrali miqdorni kiriting&quot;" newline="True"/>
+                                                </else>
+                                            </if>
+                                        </then>
+                                        <else>
+                                            <if expression="Asosiy_menyu == 3">
+                                                <then>
+                                                    <output expression="&quot;Kiritilgan mablag'ning miqdorini kirting&quot;" newline="True"/>
+                                                    <declare name="Miqdor" type="Integer" array="False" size=""/>
+                                                    <input variable="Miqdor"/>
+                                                    <assign variable="Boshlangich_balans" expression="Boshlangich_balans + Miqdor"/>
+                                                    <output expression="Boshlangich_balans" newline="True"/>
+                                                    <if expression="Miqdor % 1000 == 0">
+                                                        <then>
+                                                            <if expression="Miqdor &gt; 0">
+                                                                <then>
+                                                                    <output expression="&quot;Balansingiz: &quot; &amp; Boshlangich_balans &amp; &quot; so'm&quot;" newline="True"/>
+                                                                </then>
+                                                                <else>
+                                                                    <output expression="&quot;Iltimos, musbat miqdorni kiriting&quot;" newline="True"/>
+                                                                </else>
+                                                            </if>
+                                                        </then>
+                                                        <else>
+                                                            <output expression="&quot;Iltimos, 1000 ga karrali miqdorni kiriting&quot;" newline="True"/>
+                                                        </else>
+                                                    </if>
+                                                </then>
+                                                <else>
+                                                </else>
+                                            </if>
+                                        </else>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </then>
+                <else>
+                    <output expression="&quot;Kechirasiz, PIN-kod 3 marta noto'g'ri kiritildi. Kartangiz bloklandi&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
